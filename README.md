@@ -1,4 +1,4 @@
-# 💬 ChudCHat
+# 💬 CHUDChat
 
 > The chat app nobody asked for, built by someone who did it anyway.
 
@@ -7,7 +7,7 @@
 ![scale](https://img.shields.io/badge/scale-up_to_4_people-orange)
 ![coffee](https://img.shields.io/badge/powered_by-spite_and_coffee-brown)
 
-**MehChat** sends text from one human to another human. Sometimes instantly. Sometimes after a dramatic pause. We call that *suspense*.
+**CHUDChat** sends text from one human to another human. Sometimes instantly. Sometimes after a dramatic pause. We call that *suspense*.
 
 ---
 
