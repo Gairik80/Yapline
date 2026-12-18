@@ -29,8 +29,12 @@ export const signup = async (req, res) => {
                 password: hashedPassword
             });
         if (newUser) {
-            generateToken(newUser._id, res); // Call the generateToken function to create a JWT and set it as a cookie
-            await newUser.save();
+            //generateToken(newUser._id, res); // Call the generateToken function to create a JWT and set it as a cookie
+            //await newUser.save();
+
+            //Persist the new user to the database before generating token and sending the response
+            const savedUser = await newUser.save();
+            generateToken(savedUser._id, res); // Call the generateToken function to create a JWT and set it as a cookie
 
             res.status(201).json({ 
                 _id:newUser.id, 
