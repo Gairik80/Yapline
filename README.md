@@ -7,7 +7,7 @@
 ![scale](https://img.shields.io/badge/scale-up_to_4_people-orange)
 ![coffee](https://img.shields.io/badge/powered_by-spite_and_coffee-brown)
 
-**CHUDChat** sends text from one human to another human. Sometimes instantly. Sometimes after a dramatic pause. We call that *suspense*.
+**CHUDChat** sends text from one human to another human. Sometimes instantly. Sometimes after a dramatic pause. We build *suspense*.
 
 ---
 
@@ -26,7 +26,7 @@
 ## 🤔 Why does this exist?
 
 Great question. Slack exists. Discord exists. WhatsApp has 2 billion users.
-MehChat has a README with more personality than the app itself.
+CHUDChat has a README with more effort gone into it than the app itself.
 
 Honest reasons:
 1. I wanted to learn how WebSockets work.
