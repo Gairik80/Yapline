@@ -11,4 +11,9 @@ export const ENV = {
     //EMAIL_FROM_NAME: process.env.RESEND_FROM_NAME || "The Chud",
 
     //CLIENT_URL: process.env.CLIENT_URL || "http://localhost:5173"
+    COULDINARY_CLOUD_NAME: process.env.COULDINARY_CLOUD_NAME,
+    COULDINARY_API_KEY: process.env.COULDINARY_API_KEY,
+    COULDINARY_API_SECRET: process.env.COULDINARY_API_SECRET
+
+
 }

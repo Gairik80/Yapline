@@ -1,6 +1,8 @@
 import { generateToken } from "../lib/utils.js";
 import User from '../models/User.js';
 import bcrypt from 'bcryptjs';
+import { ENV } from '../lib/env.js';
+import cloudinary from '../lib/cloudinary.js';
 
 // Signup Function to create a new user and generate JWT
 export const signup = async (req, res) => {
@@ -82,3 +84,26 @@ export const logout = (_, res) => {
     res.cookie("jwt", "",{maxAge: 0});
     res.status(200).json({ message: "Logged out successfully" })
 };
+
+export const updateProfile = async (req, res) => {
+    try {
+        const { profilePicture } = req.body;
+        if(!profilePic) return res.status(400).json({ message: "Profile picture is required" });
+
+        const userId = req.user._id;
+
+        const uploadResponse = await cloudinary.uploader.upload(profilePicture);
+
+        const updatedUser = await User.findByIdAndUpdate(
+            userId, 
+            { profilePicture: uploadResponse.secure_url }, 
+            { new: true }
+        );
+
+        res.status(200).json({ message: "Profile updated successfully", user: updatedUser });
+
+    }catch (error) {
+        console.error("Error updating profile:", error.message);
+        res.status(500).json({ message: "Server error" });
+    }
+}
