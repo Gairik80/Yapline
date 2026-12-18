@@ -26,7 +26,7 @@
 ## 🤔 Why does this exist?
 
 Great question. Slack exists. Discord exists. WhatsApp has 2 billion users.
-ChudChat has a README with more effort gone into it than the app itself.
+CHUDChat has a README with more effort gone into it than the app itself.
 
 Honest reasons:
 1. I wanted to learn how WebSockets work.
