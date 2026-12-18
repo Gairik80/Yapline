@@ -1,8 +1,9 @@
 import mongoose from "mongoose";
+import { ENV } from "./env.js"; // Import the ENV object from env.js
 
 export const connectDB = async () => {
     try {
-        const { MONGODB_URI } = process.env;
+        const { MONGODB_URI } = ENV; // Access MONGODB_URI from the ENV object
         if (!MONGODB_URI) {
             throw new Error("MONGODB_URI is not defined in the environment variables");
         }

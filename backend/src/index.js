@@ -6,13 +6,14 @@ import path from 'path';
 import authRoutes from './routes/auth.js';
 import messageRoutes from './routes/messages.js';
 import { connectDB } from './lib/db.js';
+import { ENV } from './lib/env.js';
 
-dotenv.config();
+// dotenv.config();
 
 const app = express();
 const __dirname = path.resolve();
 
-process.env.PORT = process.env.PORT || 3000;
+const PORT = ENV.PORT || 3000;
 
 app.use(express.json());
 
@@ -20,7 +21,7 @@ app.use("/api/auth",authRoutes);
 app.use("/api/messages",messageRoutes); 
 
 //make ready for deployment
-if(process.env.NODE_ENV === "production"){
+if(ENV.NODE_ENV === "production"){
   app.use(express.static(path.join(__dirname,"../frontend/dist")));
 
   app.get("*",(_,res)=>{
@@ -28,7 +29,7 @@ if(process.env.NODE_ENV === "production"){
   });
 }
 
-app.listen(process.env.PORT, () => {
-  console.log(`Server is running on port ${process.env.PORT}`);
+app.listen(ENV.PORT, () => {
+  console.log(`Server is running on port ${ENV.PORT}`);
   connectDB(); // Connect to the database when the server starts
 });
