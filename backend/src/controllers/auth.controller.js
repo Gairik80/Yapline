@@ -1,6 +1,8 @@
+import { generateToken } from "../lib/utils.js";
 import User from '../models/User.js';
 import bcrypt from 'bcryptjs';
 
+// Signup Function to create a new user and generate JWT
 export const signup = async (req, res) => {
   const { username, email, password } = req.body;
 
@@ -20,21 +22,22 @@ export const signup = async (req, res) => {
         const user = await User.findOne({ email });
         if(user) return res.status(400).json({ message: "User already exists" })
 
-            const salt = await bcrypt.genSalt(10);
-            const hashedPassword = await bcrypt.hash(password, salt);
+        const salt = await bcrypt.genSalt(10);
+        const hashedPassword = await bcrypt.hash(password, salt);
 
-            const newUser = new User({
-                username,
-                email,
-                password: hashedPassword
-            });
+        const newUser = new User({
+            username,
+            email,
+            password: hashedPassword
+        });
+
         if (newUser) {
             //generateToken(newUser._id, res); // Call the generateToken function to create a JWT and set it as a cookie
             //await newUser.save();
 
             //Persist the new user to the database before generating token and sending the response
             const savedUser = await newUser.save();
-            generateToken(savedUser._id, res); // Call the generateToken function to create a JWT and set it as a cookie
+            generateToken(newUser._id, res); // Call the generateToken function to create a JWT and set it as a cookie
 
             res.status(201).json({ 
                 _id:newUser.id, 
@@ -50,3 +53,32 @@ export const signup = async (req, res) => {
         res.status(500).json({ message: "Server error" });
     }
 }
+// Login Function to generate JWT and set it as a cookie
+export  const login = async (req, res) => {
+    const { email, password } = req.body;
+
+    try {
+        const user = await User.findOne({ email });
+        if (!user) return res.status(400).json({ message: "Invalid credentials" });
+
+        const isPasswordValid = await bcrypt.compare(password, user.password);
+        if (!isPasswordValid) return res.status(400).json({ message: "Invalid credentials" });
+        
+        generateToken(user._id, res); // Call the generateToken function to create a JWT and set it as a cookie
+
+        res.status(200).json({
+            _id: user._id,
+            username: user.username,
+            email: user.email
+        });
+    } catch (error) {
+        console.error("Error during login:", error.message);
+        res.status(500).json({ message: "Server error" });
+    }
+
+};
+// Logout function to clear the JWT cookie
+export const logout = (_, res) => {
+    res.cookie("jwt", "",{maxAge: 0});
+    res.status(200).json({ message: "Logged out successfully" })
+};
