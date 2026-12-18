@@ -7,7 +7,7 @@ export const generateToken = (userID, res) => {
         throw new Error("JWT_SECRET is not defined in the environment variables");
     }
 
-    const token = jwt.sign({ id: userID }, JWT_SECRET, {
+    const token = jwt.sign({ id: userID }, ENV.JWT_SECRET, {
         expiresIn: "7d",
     });
 
