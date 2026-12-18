@@ -46,7 +46,7 @@ Honest reasons:
 
 ```bash
 git clone https://github.com/<you>/mehchat.git
-cd mehchat
+cd chudchat
 npm install      # grab a snack, this takes a while
 npm start
 ```
