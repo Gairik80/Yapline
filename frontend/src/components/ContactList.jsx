@@ -24,7 +24,7 @@ function ContactList() {
             {/* TODO: MAKE IT WORK WITH SOCKET */}
             <div className={`avatar online`}>
               <div className="size-12 rounded-full">
-                <img src={contact.profilePic || "/avatar.png"} />
+                <img src={contact.profilepicture || "/avatar.png"} />
               </div>
             </div>
             <h4 className="text-slate-200 font-medium">{contact.username}</h4>
