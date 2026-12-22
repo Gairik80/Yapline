@@ -17,7 +17,7 @@ const userSchema = new mongoose.Schema({
         required:true,
         minlength:6
     },
-    profilePicture:{
+    profilepicture:{
         type:String,
         default:"https://res.cloudinary.com/dxqjzv8kq/image/upload/v1696940919/default-profile-picture-300x300-1_1_1_1_1_1_1_1_1_1_1_1_1_1_1_1_1_1_1_1_1_1_1_1_1_1_1_1_1_1_1_c0f7e3.jpg"
     }

@@ -87,16 +87,16 @@ export const logout = (_, res) => {
 
 export const updateProfile = async (req, res) => {
     try {
-        const { profilePicture } = req.body;
-        if(!profilePic) return res.status(400).json({ message: "Profile picture is required" });
+        const { profilepicture } = req.body;
+        if(!profilepicture) return res.status(400).json({ message: "Profile picture is required" });
 
         const userId = req.user._id;
 
-        const uploadResponse = await cloudinary.uploader.upload(profilePicture);
+        const uploadResponse = await cloudinary.uploader.upload(profilepicture);
 
         const updatedUser = await User.findByIdAndUpdate(
             userId, 
-            { profilePicture: uploadResponse.secure_url }, 
+            { profilepicture: uploadResponse.secure_url }, 
             { new: true }
         );
 
