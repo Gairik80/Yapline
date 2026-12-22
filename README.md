@@ -1,4 +1,4 @@
-# 💬 CHUDChat
+# 💬 Yapline
 
 > The chat app nobody asked for, built by someone who did it anyway.
 
@@ -7,7 +7,7 @@
 ![scale](https://img.shields.io/badge/scale-up_to_4_people-orange)
 ![coffee](https://img.shields.io/badge/powered_by-spite_and_coffee-brown)
 
-**CHUDChat** sends text from one human to another human. Sometimes instantly. Sometimes after a dramatic pause. We build *suspense*.
+**Yapline** sends text from one human to another human. Sometimes instantly. Sometimes after a dramatic pause. We build *suspense*.
 
 ---
 
@@ -26,7 +26,7 @@
 ## 🤔 Why does this exist?
 
 Great question. Slack exists. Discord exists. WhatsApp has 2 billion users.
-CHUDChat has a README with more effort gone into it than the app itself.
+Yapline has a README with more effort gone into it than the app itself.
 
 Honest reasons:
 1. I wanted to learn how WebSockets work.
@@ -45,8 +45,8 @@ Honest reasons:
 ## ⚡ Getting Started
 
 ```bash
-git clone https://github.com/<you>/mehchat.git
-cd chudchat
+git clone https://github.com/Gairik80/Yapline.git
+cd yapline
 npm install      # grab a snack, this takes a while
 npm start
 ```
