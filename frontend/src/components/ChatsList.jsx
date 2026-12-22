@@ -25,10 +25,10 @@ function ChatsList() {
             {/* TODO: FIX THIS ONLINE STATUS AND MAKE IT WORK WITH SOCKET */}
             <div className={`avatar online`}>
               <div className="size-12 rounded-full">
-                <img src={chat.profilePic || "/avatar.png"} alt={chat.fullName} />
+                <img src={chat.profilepicture || "/avatar.png"} alt={chat.username} />
               </div>
             </div>
-            <h4 className="text-slate-200 font-medium truncate">{chat.fullName}</h4>
+            <h4 className="text-slate-200 font-medium truncate">{chat.username}</h4>
           </div>
         </div>
       ))}
