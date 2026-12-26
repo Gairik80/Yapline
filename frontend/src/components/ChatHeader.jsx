@@ -33,7 +33,7 @@ function ChatHeader() {
 
         <div>
           <h3 className="text-white font-bold">{selectedUser.username}</h3>
-           <p className="text-fiery_terracotta text-sm">{isOnline ? "Yapping" : "Sleeping"}</p>
+           <p className="text-ivory/60 text-sm">{isOnline ? "Yapping" : "Sleeping"}</p>
         </div>
       </div>
 

@@ -4,7 +4,7 @@ import UsersLoadingSkeleton from "./UsersLoadingSkeleton";
 import { useAuthStore } from "../store/useAuthStore";
 
 function ContactList() {
-  const { getAllContacts, allContacts, setSelectedUser, isUsersLoading } = useChatStore();
+  const { getAllContacts, allContacts, setSelectedUser, selectedUser, isUsersLoading } = useChatStore();
   const { onlineUsers } = useAuthStore();
 
   useEffect(() => {
@@ -18,7 +18,11 @@ function ContactList() {
       {allContacts.map((contact) => (
         <div
           key={contact._id}
-          className="bg-fiery_terracotta/70 p-4 rounded-lg cursor-pointer hover:bg-fiery_terracotta transition-colors"
+          className={`p-4 rounded-lg cursor-pointer border-l-4 transition-all duration-200 ${
+            selectedUser?._id === contact._id
+            ? " ml-4 -mr-4 rounded-r-none bg-[#151a1e] border-fiery_terracotta"
+            : " bg-gunmetal/10 border-2 border-ivory/10 hover:bg-ivory/5"
+          }`}
           onClick={() => setSelectedUser(contact)}
         >
           <div className="flex items-center gap-3">

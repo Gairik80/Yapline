@@ -15,7 +15,7 @@ function ChatPage() {
     <div className="relative w-full h-screen">
       <BorderAnimatedContainer>
         {/* LEFT SIDE */}
-        <div className="w-80 bg-gunmetal backdrop-blur-sm flex flex-col">
+        <div className="w-80 bg-gunmetal/75 flex flex-col">
           <ProfileHeader />
           <ActiveTabSwitch />
 

@@ -5,7 +5,7 @@ import NoChatsFound from "./NoChatsFound";
 import { useAuthStore } from "../store/useAuthStore";
 
 function ChatsList() {
-  const { getMyChatPartners, chats, isUsersLoading, setSelectedUser } = useChatStore();
+  const { getMyChatPartners, chats, isUsersLoading, selectedUser, setSelectedUser } = useChatStore();
   const { onlineUsers } = useAuthStore();
 
   useEffect(() => {
@@ -20,7 +20,11 @@ function ChatsList() {
       {chats.map((chat) => (
         <div
           key={chat._id}
-          className="bg-fiery_terracotta/70 p-4 rounded-lg cursor-pointer hover:bg-fiery_terracotta transition-colors"
+          className={`p-4 rounded-lg cursor-pointer border-l-4 transition-all duration-200 ${
+            selectedUser?._id === chat._id
+            ? " translate-x-4 -mr-2 rounded-r-none bg-[#151a1e] border-fiery_terracotta"
+            : " bg-gunmetal/10 border-2 border-ivory/10 hover:bg-ivory/5"
+          }`}
           onClick={() => setSelectedUser(chat)}
         >
           <div className="flex items-center gap-3">
