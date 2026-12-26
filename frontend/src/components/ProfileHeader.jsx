@@ -27,7 +27,7 @@ function ProfileHeader() {
   };
 
   return (
-    <div className="p-6 border-b border-slate-700/50">
+    <div className="p-4 border-b border-fiery_terracotta max-h-[84px]">
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-3">
           {/* AVATAR */}
@@ -57,11 +57,11 @@ function ProfileHeader() {
 
           {/* USERNAME & ONLINE TEXT */}
           <div>
-            <h3 className="text-slate-200 font-medium text-base max-w-[180px] truncate">
+            <h3 className="text-white font-medium text-base max-w-[180px] truncate">
               {authUser.username}
             </h3>
 
-            <p className="text-slate-400 text-xs">Online</p>
+            <p className="text-fiery_terracotta text-s">Yapping</p>
           </div>
         </div>
 
@@ -69,7 +69,7 @@ function ProfileHeader() {
         <div className="flex gap-4 items-center">
           {/* LOGOUT BTN */}
           <button
-            className="text-slate-400 hover:text-slate-200 transition-colors"
+            className="text-white hover:text-fiery_terracotta transition-colors"
             onClick={logout}
           >
             <LogOutIcon className="size-5" />

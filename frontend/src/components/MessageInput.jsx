@@ -20,12 +20,13 @@ function MessageInput() {
       image: imagePreview,
     });
     setText("");
-    setImagePreview("");
+    setImagePreview(null);
     if (fileInputRef.current) fileInputRef.current.value = "";
   };
 
   const handleImageChange = (e) => {
     const file = e.target.files[0];
+    if (!file) return;
     if (!file.type.startsWith("image/")) {
       toast.error("Please select an image file");
       return;
@@ -42,18 +43,18 @@ function MessageInput() {
   };
 
   return (
-    <div className="p-4 border-t border-slate-700/50">
+    <div className="p-4 border-t border-fiery_terracotta/50">
       {imagePreview && (
         <div className="max-w-3xl mx-auto mb-3 flex items-center">
           <div className="relative">
             <img
               src={imagePreview}
               alt="Preview"
-              className="w-20 h-20 object-cover rounded-lg border border-slate-700"
+              className="w-20 h-20 object-cover rounded-lg border border-fiery_terracotta"
             />
             <button
               onClick={removeImage}
-              className="absolute -top-2 -right-2 w-6 h-6 rounded-full bg-slate-800 flex items-center justify-center text-slate-200 hover:bg-slate-700"
+              className="absolute -top-2 -right-2 w-6 h-6 rounded-full bg-gunmetal flex items-center justify-center text-fiery_terracotta hover:bg-fiery_terracotta"
               type="button"
             >
               <XIcon className="w-4 h-4" />
@@ -70,7 +71,7 @@ function MessageInput() {
             setText(e.target.value);
             // isSoundEnabled && playRandomKeyStrokeSound();
           }}
-          className="flex-1 bg-slate-800/50 border border-slate-700/50 rounded-lg py-2 px-4"
+          className="flex-1 bg-fiery_terracotta/30 border border-fiery_terracotta/50 rounded-lg py-2 px-4 text-ivory placeholder-ivory/50 focus:outline-none focus:ring-2 focus:ring-fiery_terracotta"
           placeholder="Type your message..."
         />
 
@@ -85,8 +86,8 @@ function MessageInput() {
         <button
           type="button"
           onClick={() => fileInputRef.current?.click()}
-          className={`bg-slate-800/50 text-slate-400 hover:text-slate-200 rounded-lg px-4 transition-colors ${
-            imagePreview ? "text-cyan-500" : ""
+          className={`bg-fiery_terracotta/30 hover:text-fiery_terracotta rounded-lg px-4 transition-colors ${
+            imagePreview ? "text-fiery_terracotta" : "text-fiery_terracotta"
           }`}
         >
           <ImageIcon className="w-5 h-5" />
@@ -94,7 +95,7 @@ function MessageInput() {
         <button
           type="submit"
           disabled={!text.trim() && !imagePreview}
-          className="bg-gradient-to-r from-cyan-500 to-cyan-600 text-white rounded-lg px-4 py-2 font-medium hover:from-cyan-600 hover:to-cyan-700 transition-all disabled:opacity-50 disabled:cursor-not-allowed"
+          className="bg-fiery_terracotta text-gunmetal rounded-lg px-4 py-2 font-medium hover:brightness-110 transition-all disabled:opacity-50 disabled:cursor-not-allowed"
         >
           <SendIcon className="w-5 h-5" />
         </button>

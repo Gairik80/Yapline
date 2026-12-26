@@ -15,12 +15,12 @@ function ChatsList() {
   if (isUsersLoading) return <UsersLoadingSkeleton />;
   if (chats.length === 0) return <NoChatsFound />;
 
-  return (
+    return (
     <>
       {chats.map((chat) => (
         <div
           key={chat._id}
-          className="bg-cyan-500/10 p-4 rounded-lg cursor-pointer hover:bg-cyan-500/20 transition-colors"
+          className="bg-fiery_terracotta/70 p-4 rounded-lg cursor-pointer hover:bg-fiery_terracotta transition-colors"
           onClick={() => setSelectedUser(chat)}
         >
           <div className="flex items-center gap-3">
@@ -29,7 +29,7 @@ function ChatsList() {
                 <img src={chat.profilepicture || "/avatar.png"} alt={chat.username} />
               </div>
             </div>
-            <h4 className="text-slate-200 font-medium truncate">{chat.username}</h4>
+            <h4 className="text-ivory font-medium truncate">{chat.username}</h4>
           </div>
         </div>
       ))}

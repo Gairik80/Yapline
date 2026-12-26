@@ -18,17 +18,16 @@ function ContactList() {
       {allContacts.map((contact) => (
         <div
           key={contact._id}
-          className="bg-cyan-500/10 p-4 rounded-lg cursor-pointer hover:bg-cyan-500/20 transition-colors"
+          className="bg-fiery_terracotta/70 p-4 rounded-lg cursor-pointer hover:bg-fiery_terracotta transition-colors"
           onClick={() => setSelectedUser(contact)}
         >
           <div className="flex items-center gap-3">
-            
             <div className={`avatar ${onlineUsers.includes(contact._id) ? "online" : "offline"}`}>
               <div className="size-12 rounded-full">
-                <img src={contact.profilepicture || "/avatar.png"} />
+                <img src={contact.profilepicture || "/avatar.png"} alt={contact.username} />
               </div>
             </div>
-            <h4 className="text-slate-200 font-medium">{contact.username}</h4>
+            <h4 className="text-ivory font-medium truncate">{contact.username}</h4>
           </div>
         </div>
       ))}
