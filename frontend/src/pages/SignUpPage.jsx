@@ -14,12 +14,12 @@ function SignUpPage() {
   };
 
   return (
-    <div className="w-full flex items-center justify-center p-4">
-      <div className="relative w-full max-w-6xl md:h-[800px] h-[650px]">
+    <div className="w-full h-screen">
+      <div className="relative w-full h-full">
         <BorderAnimatedContainer>
           <div className="w-full flex flex-col md:flex-row">
             {/* FORM CLOUMN - LEFT SIDE */}
-            <div className="md:w-1/2 p-8 flex items-center justify-center md:border-r border-fiery_terracotta/30">
+            <div className="md:w-1/2 p-8 md:px-24 flex items-center justify-center md:border-r border-fiery_terracotta/30">
               <div className="w-full max-w-md">
                 {/* HEADING TEXT */}
                 <div className="text-center mb-8">
@@ -97,8 +97,8 @@ function SignUpPage() {
             </div>
 
             {/* FORM ILLUSTRATION - RIGHT SIDE */}
-            <div className="hidden md:w-1/2 md:flex items-center justify-center p-6 bg-transparent">
-              <div>
+            <div className="hidden md:w-1/2 md:flex items-center justify-center p-6 md:px-24 bg-transparent">
+              <div className="w-full max-w-xl">
                 <img
                   src="/signup.png"
                   alt="People using mobile devices"
