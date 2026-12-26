@@ -2,89 +2,90 @@
 
 > The chat app nobody asked for, built by someone who did it anyway.
 
-![status](https://img.shields.io/badge/status-it_works_on_my_machine-yellow)
-![users](https://img.shields.io/badge/users-3_(2_are_me)-blue)
-![scale](https://img.shields.io/badge/scale-up_to_4_people-orange)
-![coffee](https://img.shields.io/badge/powered_by-spite_and_coffee-brown)
-
-**Yapline** sends text from one human to another human. Sometimes instantly. Sometimes after a dramatic pause. We build *suspense*.
-
----
+**Yapline** is a real-time one-to-one chat app. It sends text from one human to another human, usually instantly.
 
 ## 🚀 Features
 
-- ✅ Send messages
-- ✅ Receive messages (most of the time)
-- ✅ A text box
-- ✅ A send button, which is also the Enter key if you're lucky
-- ✅ Dark mode (the whole app is just dark mode, there's no light mode)
-- ⏳ Typing indicators *(it's a lie, it's always "typing...")*
-- ⏳ Emojis 😎 *(just the one)*
-- ❌ End-to-end encryption *(we encrypt your messages by being too boring to steal)*
-- ❌ Voice calls *(you have a phone)*
-
-## 🤔 Why does this exist?
-
-Great question. Slack exists. Discord exists. WhatsApp has 2 billion users.
-Yapline has a README with more effort gone into it than the app itself.
-
-Honest reasons:
-1. I wanted to learn how WebSockets work.
-2. Now I know. (Mostly.)
-3. Too late to stop.
+- Sign up, log in and log out, with JWT stored in an HTTP-only cookie
+- Real-time messaging with Socket.io
+- Online status: your friends are either *Yapping* or *Sleeping*
+- Text and image messages
+- Profile pictures, stored on Cloudinary
+- Bot protection and rate limiting with Arcjet
+- Dark mode (there is no light mode, and we're not sorry)
 
 ## 🛠️ Tech Stack
 
-| Layer     | Tech                                  |
-|-----------|---------------------------------------|
-| Frontend  | HTML, CSS, JavaScript, vibes          |
-| Backend   | A server held together with `try/catch` |
-| Database  | An array in memory *(restart = amnesia)* |
-| Hosting   | Localhost 🏠                          |
+| Layer     | Tech                                            |
+|-----------|-------------------------------------------------|
+| Frontend  | React, Vite, Tailwind CSS, DaisyUI, Zustand     |
+| Backend   | Node.js, Express, Socket.io                     |
+| Database  | MongoDB with Mongoose                           |
+| Services  | Cloudinary (images), Arcjet (security)          |
 
 ## ⚡ Getting Started
 
+You need Node.js, plus MongoDB, Cloudinary and Arcjet credentials.
+
 ```bash
 git clone https://github.com/Gairik80/Yapline.git
-cd yapline
-npm install      # grab a snack, this takes a while
+cd Yapline
+npm install --prefix backend
+npm install --prefix frontend
+```
+
+Create `backend/.env`:
+
+```env
+PORT=3000
+NODE_ENV=development
+CLIENT_URL=http://localhost:5173
+
+MONGODB_URI=your_mongodb_connection_string
+JWT_SECRET=a_long_random_string
+
+CLOUDINARY_CLOUD_NAME=your_cloud_name
+CLOUDINARY_API_KEY=your_api_key
+CLOUDINARY_API_SECRET=your_api_secret
+
+ARCJET_KEY=your_arcjet_key
+ARCJET_ENVIRONMENT=development
+```
+
+Run the two servers in separate terminals:
+
+```bash
+cd backend && npm run dev
+```
+
+```bash
+cd frontend && npm run dev
+```
+
+Open `http://localhost:5173`. To talk to yourself, use a normal window and an incognito window with two different accounts.
+
+## 📦 Production
+
+```bash
+npm run build
 npm start
 ```
 
-Open `http://localhost:3000` in **two tabs** and talk to yourself.
-This is the intended user experience.
-
-## 🐛 Known Issues
-
-- Messages occasionally arrive out of order. Think of it as *non-linear storytelling*.
-- Refreshing the page deletes everything. Think of it as *ephemeral messaging*, like Snapchat but worse.
-- Two users with the same name become one person. Philosophical.
-- Doesn't work on Internet Explorer. Neither does anything else.
+Set `NODE_ENV=production` and point `CLIENT_URL` to your deployed address.
 
 ## 🗺️ Roadmap
 
 - [x] It runs
-- [ ] It runs *reliably*
-- [ ] Save messages somewhere real
-- [ ] Add login so strangers can't pretend to be you
+- [x] Save messages somewhere real
+- [x] Add login so strangers can't pretend to be you
+- [ ] Typing indicators
+- [ ] Notification sounds
+- [ ] Room-based chat
 - [ ] Become a billion-dollar startup *(unlikely)*
 
 ## 🤝 Contributing
 
-PRs welcome! Bug fixes, features, and especially anyone who can explain why the scroll bar does that.
-
 1. Fork it
 2. Break it
-3. Fix it (optional)
+3. Fix it (please)
 4. Open a PR
-
-## 📜 License
-
-MIT. Take it, break it, ship it as your own chat app. No judgment. Okay, a little judgment.
-
----
-
-<p align="center">
-  <i>Made with ❤️, caffeine, and a questionable number of console.logs.</i><br>
-  If you read this far, you're already my favorite user. ⭐ Star the repo!
-</p>

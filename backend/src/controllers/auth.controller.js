@@ -100,9 +100,9 @@ export const updateProfile = async (req, res) => {
             userId, 
             { profilepicture: uploadResponse.secure_url }, 
             { new: true }
-        );
+        ).select("-password");
 
-        res.status(200).json({ message: "Profile updated successfully", user: updatedUser });
+        res.status(200).json(updatedUser);
 
     }catch (error) {
         console.error("Error updating profile:", error.message);

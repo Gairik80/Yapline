@@ -8,11 +8,8 @@ export const arcjetProtection = async (req, res, next) => {
         if (decision.isDenied()) {
             if (decision.reason.isRateLimit()) {
                 res.status(429).json({ error: "Too Many Requests. Please Try Again Later." });
-            } else if (decision.reason.isBot()) {
-                res.status(403).json({ error: "Forbidden for Bots to enter this Domain" });
-            } else {
-                return res.status(403).json({ error: "Access denied by Security Policy." });
             }
+            res.status(403).json({ error: "Forbidden for Bots to enter this Domain" });
         }
 
         //Check for Spoofed Bots
@@ -24,7 +21,6 @@ export const arcjetProtection = async (req, res, next) => {
     } catch (error) {
         console.error("Error during Arcjet protection:", error.message);
         res.status(500).json({ message: "Server error" });
-        next();
     }
 
 }
