@@ -1,5 +1,4 @@
 // const express = require('express');
-import dotenv from 'dotenv';
 import express from 'express';
 import cookieParser from 'cookie-parser';
 import path from 'path';
@@ -9,10 +8,11 @@ import authRoutes from './routes/auth.js';
 import messageRoutes from './routes/messages.js';
 import { connectDB } from './lib/db.js';
 import { ENV } from './lib/env.js';
+import { app, server } from "./lib/socket.js"
 
 // dotenv.config();
+// const app = express();
 
-const app = express();
 const __dirname = path.resolve();
 
 const PORT = ENV.PORT || 3000;
@@ -33,7 +33,7 @@ if(ENV.NODE_ENV === "production"){
   });
 }
 
-app.listen(ENV.PORT, () => {
-  console.log(`Server is running on port ${ENV.PORT}`);
+server.listen(PORT, () => {
+  console.log(`Server is running on port ${PORT}`);
   connectDB(); // Connect to the database when the server starts
 });
