@@ -44,7 +44,8 @@ export const signup = async (req, res) => {
             res.status(201).json({ 
                 _id:newUser.id, 
                 username:newUser.username, 
-                email:newUser.email 
+                email:newUser.email,
+                profilepicture: newUser.profilepicture 
             });
         }else {
             res.status(400).json({ message: "Invalid user data" });
@@ -71,7 +72,8 @@ export  const login = async (req, res) => {
         res.status(200).json({
             _id: user._id,
             username: user.username,
-            email: user.email
+            email: user.email,
+            profilepicture: user.profilepicture 
         });
     } catch (error) {
         console.error("Error during login:", error.message);
