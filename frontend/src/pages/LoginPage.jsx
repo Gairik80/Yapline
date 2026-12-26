@@ -40,7 +40,7 @@ function LoginPage() {
                         value={formData.email}
                         onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                         className="input"
-                        placeholder="johndoe@gmail.com"
+                        placeholder="samerandomemail@gmail.com"
                       />
                     </div>
                   </div>
@@ -55,7 +55,7 @@ function LoginPage() {
                         value={formData.password}
                         onChange={(e) => setFormData({ ...formData, password: e.target.value })}
                         className="input"
-                        placeholder="Enter your password"
+                        placeholder="You remember....right ?"
                       />
                     </div>
                   </div>
@@ -81,18 +81,20 @@ function LoginPage() {
             {/* FORM ILLUSTRATION - RIGHT SIDE */}
             <div className="hidden md:w-1/2 md:flex items-center justify-center p-6 bg-transparent">
               <div className="w-full max-w-xl ">
-                <img
+                {/* <img
                   src="/login.png"
                   alt="People using mobile devices"
                   className="w-full h-auto object-contain"
-                />
+                /> */}
+                  <p className="text-5xl lg:text-6xl xl:text-7xl font-black font-sans text-left tracking-widest">WE<br />STRONGLY<br />RECOMMEND<br />YOU DONT<br />USE A<br />REAL EMAIL<br />ADRESS<br />OR<br />NAME</p>
+
                 <div className="mt-6 text-center">
-                  <h3 className="text-xl font-medium text-fiery_terracotta">Connect anytime, anywhere</h3>
+                  <h3 className="text-xl font-medium text-fiery_terracotta">Connect sometimes, somewhere</h3>
 
                   <div className="mt-4 flex justify-center gap-4">
                     <span className="auth-badge">Free</span>
                     <span className="auth-badge">Easy Setup</span>
-                    <span className="auth-badge">Private</span>
+                    <span className="auth-badge">Private, sort of</span>
                   </div>
                 </div>
               </div>

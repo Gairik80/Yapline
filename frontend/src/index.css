@@ -35,10 +35,10 @@ body,
 
 .auth-btn {
   @apply w-full bg-fiery_terracotta text-ivory rounded-lg py-2.5 font-semibold
-  hover:bg-fiery_terracotta/80 focus:ring-2 focus:ring-ivory;
+  hover:bg-fiery_terracotta focus:ring-2 focus:ring-ivory;
 }
 
 .auth-link {
   @apply px-4 py-2 inline-block bg-fiery_terracotta/20 rounded-lg text-ivory
-  hover:bg-fiery_terracotta/30 text-sm transition-colors;
+  hover:bg-fiery_terracotta text-sm transition-colors;
 }
