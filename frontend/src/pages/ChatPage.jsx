@@ -15,17 +15,17 @@ function ChatPage() {
     <div className="relative w-full h-screen">
       <BorderAnimatedContainer>
         {/* LEFT SIDE */}
-        <div className="w-80 bg-gunmetal/75 flex flex-col">
+        <div className="relative z-10 w-80 bg-gunmetal/75 backdrop-blur-sm flex flex-col">
           <ProfileHeader />
           <ActiveTabSwitch />
 
-          <div className="flex-1 overflow-y-auto p-4 space-y-2">
+          <div className="flex-1 overflow-y-auto overflow-x-hidden p-4 pr-10 -mr-6 space-y-2">
             {activeTab === "chats" ? <ChatsList /> : <ContactList />}
           </div>
         </div>
 
         {/* RIGHT SIDE */}
-        <div className="flex-1 flex flex-col">
+        <div className="flex-1 flex flex-col bg-gunmetal bg-stretch bg-center" style={{ backgroundImage:  "linear-gradient(rgba(21,26,30,0.95), rgba(21,26,30,0.95)), url('/doodle.jpg')",}}>
           {selectedUser ? <ChatContainer /> : <NoConversationPlaceholder />}
         </div>
       </BorderAnimatedContainer>

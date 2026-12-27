@@ -20,7 +20,7 @@ function ContactList() {
           key={contact._id}
           className={`p-4 rounded-lg cursor-pointer border-l-4 transition-all duration-200 ${
             selectedUser?._id === contact._id
-            ? " ml-4 -mr-4 rounded-r-none bg-[#151a1e] border-fiery_terracotta"
+            ? " ml-10 -mr-10 rounded-r-l bg-[#21272a] border-fiery_terracotta"
             : " bg-gunmetal/10 border-2 border-ivory/10 hover:bg-ivory/5"
           }`}
           onClick={() => setSelectedUser(contact)}
